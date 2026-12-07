@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calendário
+Name[en]=Calendar
+Comment=Compromissos e lembretes
+Exec=mosaic-calendar
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/calendar.svg
+Categories=Office;Calendar;
