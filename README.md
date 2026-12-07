@@ -18,7 +18,7 @@ Screenshots use demo data: `MOSAIC_CALENDAR_DEMO=1 cargo run -- --screenshots=do
 - AppBar: "hoje" (back to today), "novo"; menu "configurações".
 - Appointment details: big subject, "Quando", "Onde", "Lembrete", "Repetir", "Observações"; AppBar "editar" / "excluir" (deleting a repeating appointment deletes the whole series).
 - New / edit appointment: assunto, local, quando (date and time pickers), duração ("30 minutos" … "2 horas", "dia inteiro"), lembrete ("nenhum", "5 minutos", "15 minutos", "30 minutos", "1 hora", "1 dia"), repetir ("uma vez", "todos os dias", "toda semana", "todo mês", "todo ano"), observações.
-- `DatePicker.qml` / `TimePicker.qml` (with `PickerColumn.qml`): full-screen pickers in the Windows Phone style, three (date: day, month, year) or two (time: 0–23, 0–59) looping columns of squares, the chosen one in the accent colour, AppBar "concluído" / "cancelar", back cancels. They only depend on `Mosaic.Controls` and are meant to move to [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls).
+- Date, time and list choices use `DatePicker`, `TimePicker`, `PickerField` and `ListPicker` from [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls): full-screen looping columns of squares for dates and times, and lists that unroll in place (up to five choices) or open full screen.
 - Configurações: turn reminders on or off, and the reminder new appointments start with (`~/.config/mosaic/calendar.ini`).
 
 ## Where appointments live
