@@ -100,7 +100,7 @@ Item {
                     x: 6
                     y: 2
                     text: cell.day.getDate()
-                    color: cell.inMonth || cell.isToday ? Theme.foreground : Theme.disabled
+                    color: cell.isToday ? "#ffffff" : cell.inMonth ? Theme.foreground : Theme.disabled
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontNormal
                 }
@@ -109,7 +109,7 @@ Item {
                     visible: cell.isBusy
                     anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 6 }
                     height: 4
-                    color: cell.isToday ? Theme.foreground : Theme.accent
+                    color: cell.isToday ? "#ffffff" : Theme.accent
                 }
             }
         }
