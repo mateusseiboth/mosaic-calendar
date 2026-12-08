@@ -83,7 +83,7 @@ Item {
                         x: 8
                         y: 4
                         text: Dates.weekdaysShort[row.day.getDay()]
-                        color: row.isToday ? Theme.foreground : Theme.subtle
+                        color: row.isToday ? "#ffffff" : Theme.subtle
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSmall
                     }
@@ -92,7 +92,7 @@ Item {
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 2
                         text: row.day.getDate()
-                        color: Theme.foreground
+                        color: row.isToday ? "#ffffff" : Theme.foreground
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontLarge
                         font.weight: Font.Light

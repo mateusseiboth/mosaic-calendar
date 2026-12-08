@@ -52,7 +52,7 @@ Tilt {
                     anchors.centerIn: parent
                     visible: slot.isDay
                     text: slot.day
-                    color: slot.isToday ? Theme.foreground : (mini.busy[slot.key] ? Theme.accent : Theme.subtle)
+                    color: slot.isToday ? "#ffffff" : (mini.busy[slot.key] ? Theme.accent : Theme.subtle)
                     font.family: Theme.fontFamily
                     font.pixelSize: 10
                     font.weight: mini.busy[slot.key] ? Font.DemiBold : Font.Normal

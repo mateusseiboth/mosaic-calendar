@@ -128,7 +128,7 @@ Item {
                             anchors { left: parent.left; right: parent.right; margins: 8; verticalCenter: parent.verticalCenter }
                             text: allDayRow.modelData.summary || "(sem assunto)"
                             elide: Text.ElideRight
-                            color: Theme.foreground
+                            color: "#ffffff"
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontNormal
                         }
@@ -207,7 +207,7 @@ Item {
                                 width: parent.width
                                 text: block.modelData.item.summary || "(sem assunto)"
                                 elide: Text.ElideRight
-                                color: Theme.foreground
+                                color: "#ffffff"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontNormal
                             }

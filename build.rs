@@ -12,12 +12,7 @@ fn main() {
         "qml/EventPage.qml",
         "qml/EditPage.qml",
         "qml/SettingsPage.qml",
-        "qml/PickerField.qml",
         "qml/NoteBox.qml",
-        "qml/ListPicker.qml",
-        "qml/PickerColumn.qml",
-        "qml/DatePicker.qml",
-        "qml/TimePicker.qml",
     ]
     .map(QmlFile::from);
     let files = pages.into_iter().chain([QmlFile::from("qml/Dates.qml").singleton(true)]);

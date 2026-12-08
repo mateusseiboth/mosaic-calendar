@@ -69,9 +69,6 @@ Page {
     function closePickers() {
         datePicker.open = false
         timePicker.open = false
-        durationPicker.open = false
-        reminderPicker.open = false
-        repeatPicker.open = false
     }
 
     function durationIndex() {
@@ -134,29 +131,39 @@ Page {
                 }
             }
 
-            PickerField {
+            // ListPicker (Mosaic.Controls): up to five choices unroll in place,
+            // longer lists open full screen, as on the phone.
+            ListPicker {
                 width: parent.width
                 header: "Duração"
-                text: Dates.durationLabel(page.duration, page.allDay)
-                onClicked: { durationPicker.currentIndex = page.durationIndex(); durationPicker.show() }
+                model: Dates.durationChoices.map(c => c.label)
+                currentIndex: page.durationIndex()
+                // A length not in the list (an imported event) still shows.
+                placeholder: Dates.durationLabel(page.duration, page.allDay)
+                autoSelect: false
+                onActivated: (i) => {
+                    const choice = Dates.durationChoices[i]
+                    page.allDay = choice.allDay
+                    page.duration = choice.minutes
+                }
             }
-            PickerField {
+            ListPicker {
                 width: parent.width
                 header: "Lembrete"
-                text: Dates.reminderLabel(page.reminder)
-                onClicked: {
-                    reminderPicker.currentIndex = Dates.reminderChoices.findIndex(c => c.minutes === page.reminder)
-                    reminderPicker.show()
-                }
+                model: Dates.reminderChoices.map(c => c.label)
+                currentIndex: Dates.reminderChoices.findIndex(c => c.minutes === page.reminder)
+                placeholder: Dates.reminderLabel(page.reminder)
+                autoSelect: false
+                onActivated: (i) => page.reminder = Dates.reminderChoices[i].minutes
             }
-            PickerField {
+            ListPicker {
                 width: parent.width
                 header: "Repetir"
-                text: Dates.repeatLabel(page.repeat)
-                onClicked: {
-                    repeatPicker.currentIndex = Dates.repeatChoices.findIndex(c => c.key === page.repeat)
-                    repeatPicker.show()
-                }
+                model: Dates.repeatChoices.map(c => c.label)
+                currentIndex: Dates.repeatChoices.findIndex(c => c.key === page.repeat)
+                placeholder: Dates.repeatLabel(page.repeat)
+                autoSelect: false
+                onActivated: (i) => page.repeat = Dates.repeatChoices[i].key
             }
             NoteBox {
                 id: notesBox
@@ -187,27 +194,5 @@ Page {
         id: timePicker
         onAccepted: (hour, minute) => page.when = new Date(page.when.getFullYear(), page.when.getMonth(),
                                                            page.when.getDate(), hour, minute)
-    }
-    ListPicker {
-        id: durationPicker
-        title: "duração"
-        model: Dates.durationChoices.map(c => c.label)
-        onPicked: (i) => {
-            const choice = Dates.durationChoices[i]
-            page.allDay = choice.allDay
-            page.duration = choice.minutes
-        }
-    }
-    ListPicker {
-        id: reminderPicker
-        title: "lembrete"
-        model: Dates.reminderChoices.map(c => c.label)
-        onPicked: (i) => page.reminder = Dates.reminderChoices[i].minutes
-    }
-    ListPicker {
-        id: repeatPicker
-        title: "repetir"
-        model: Dates.repeatChoices.map(c => c.label)
-        onPicked: (i) => page.repeat = Dates.repeatChoices[i].key
     }
 }

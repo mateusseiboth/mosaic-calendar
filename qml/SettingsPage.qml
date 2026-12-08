@@ -32,21 +32,13 @@ Page {
             autoToggle: false
             onToggled: page.prefs.reminders = !page.prefs.reminders
         }
-        PickerField {
+        ListPicker {
             width: parent.width
             header: "Lembrete padrão"
-            text: Dates.reminderLabel(page.prefs ? page.prefs.defaultReminder : 15)
-            onClicked: {
-                reminderPicker.currentIndex = Dates.reminderChoices.findIndex(c => c.minutes === page.prefs.defaultReminder)
-                reminderPicker.show()
-            }
+            model: Dates.reminderChoices.map(c => c.label)
+            currentIndex: Dates.reminderChoices.findIndex(c => c.minutes === (page.prefs ? page.prefs.defaultReminder : 15))
+            autoSelect: false
+            onActivated: (i) => page.prefs.defaultReminder = Dates.reminderChoices[i].minutes
         }
-    }
-
-    ListPicker {
-        id: reminderPicker
-        title: "lembrete padrão"
-        model: Dates.reminderChoices.map(c => c.label)
-        onPicked: (i) => page.prefs.defaultReminder = Dates.reminderChoices[i].minutes
     }
 }
